@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "AWS",
+  "StartLine": 1,
+  "EndLine": 1,
+  "StartColumn": 23,
+  "EndColumn": 42,
+  "Match": "AKIAIOSFODNN7EXAMPLE",
+  "Secret": "AKIAIOSFODNN7EXAMPLE",
+  "File": "config.py",
+  "SymlinkFile": "",
+  "Commit": "d1c030aba3a0b5f3723aeccfa8ce6b69db43aa45",
+  "Entropy": 3.6841838,
+  "Author": "TSAKEM Frank",
+  "Email": "tsakem.frank@example.com",
+  "Date": "2026-04-13T22:15:22Z",
+  "Message": "ajout access key id + secret",
+  "Tags": [],
+  "RuleID": "aws-access-token",
+  "Fingerprint": "d1c030aba3a0b5f3723aeccfa8ce6b69db43aa45:config.py:aws-access-token:1"
+ }
+]
