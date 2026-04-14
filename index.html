@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rendu DevSecOps — TSAKEM Frank</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .top { margin: 18px 0 14px 0; }
+    .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px 16px; margin: 12px 0; background: #ffffff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .k { font-weight: 600; color: #0b1220; }
+    .small { font-size: 10.5pt; color: #475569; }
+    a { color: #0369a1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; padding: 8px 10px; border: 1px solid #94a3b8; border-radius: 10px; background: #f8fafc; margin: 6px 8px 0 0; }
+    .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; }
+    .pill { display:inline-block; font-size: 10pt; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Rendu DevSecOps — TSAKEM Frank</h1>
+      <div class="small">Portail d’accès aux livrables, implémentations et preuves. Tout est cliquable (PDF, rapports, code, sorties d’outils).</div>
+    </div>
+
+    <div class="card">
+      <h2>1) Livrables PDF (à présenter)</h2>
+      <div class="small">Ouvrir en priorité pour la présentation.</div>
+      <a class="btn" href="pdf/rapports_Livrable_DevSecOps.pdf">Synthèse (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP1_Gitleaks.pdf">TP Gitleaks (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP1_Syft_SBOM.pdf">TP Syft (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP1_npm_audit.pdf">TP npm audit (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP1_Bandit_Flask.pdf">TP Bandit (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP1_ZAP_Baseline.pdf">TP ZAP Baseline (PDF)</a>
+      <div class="small" style="margin-top:10px;">
+        Rapport ZAP brut converti : <a href="pdf/preuves_zap_baseline_report.pdf">preuves_zap_baseline_report.pdf</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>2) Implémentations (code)</h2>
+        <div class="small">Accès direct au code utilisé pour les démos.</div>
+        <div style="margin-top:8px;">
+          <div><span class="pill">Bandit / Flask</span></div>
+          <div><a href="work/tp1-bandit-flask/app.py">work/tp1-bandit-flask/app.py</a></div>
+          <div><a href="work/tp1-bandit-flask/requirements.txt">work/tp1-bandit-flask/requirements.txt</a></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div><span class="pill">ZAP</span></div>
+          <div><a href="work/tp1-zap-baseline/run_zap_baseline_local.py">work/tp1-zap-baseline/run_zap_baseline_local.py</a></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div><span class="pill">npm audit</span></div>
+          <div><a href="work/tp1-npm-audit/package.json">work/tp1-npm-audit/package.json</a></div>
+          <div><a href="work/tp1-npm-audit/package-lock.json">work/tp1-npm-audit/package-lock.json</a></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div><span class="pill">Gitleaks</span></div>
+          <div><a href="work/tp1-gitleaks/.pre-commit-config.yaml">work/tp1-gitleaks/.pre-commit-config.yaml</a></div>
+          <div><a href="work/tp1-gitleaks/config.py">work/tp1-gitleaks/config.py</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3) Preuves & démonstrations</h2>
+        <div class="small">Sorties brutes des outils (faciles à citer dans le rapport + à montrer en démo).</div>
+        <div style="margin-top:8px;">
+          <div class="k">Gitleaks</div>
+          <div><a href="preuves/gitleaks/gitleaks-report.json">gitleaks-report.json</a></div>
+          <div><a href="preuves/gitleaks/07_commit_blocked_by_hook.txt">commit bloqué (pre-commit)</a></div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="k">npm audit</div>
+          <div><a href="preuves/npm_audit/02_npm_audit_before_fix.txt">audit avant correction</a></div>
+          <div><a href="preuves/npm_audit/04_npm_audit_after_fix.txt">audit après correction</a></div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="k">Syft (SBOM)</div>
+          <div><a href="preuves/syft/sbom-cyclonedx.json">SBOM CycloneDX JSON</a></div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="k">Bandit</div>
+          <div><a href="preuves/bandit/01_bandit_report.txt">rapport TXT</a></div>
+          <div><a href="preuves/bandit/01_bandit_report.json">rapport JSON</a></div>
+        </div>
+        <div style="margin-top:10px;">
+          <div class="k">ZAP</div>
+          <div><a href="preuves/zap/baseline_report.html">rapport HTML</a></div>
+          <div><a href="preuves/zap/baseline_report.md">rapport MD</a></div>
+          <div><a href="preuves/zap/alerts.json">alertes JSON</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4) Démo rapide (copier/coller)</h2>
+      <div class="small">Commandes simples à réexécuter pour une démonstration en live (sans “outils spécifiques”).</div>
+
+      <h3>4.1 Démarrer l’API Flask (cible)</h3>
+      <pre class="mono">cd "work/tp1-bandit-flask"
+python -m pip install -r requirements.txt
+python app.py</pre>
+      <div class="small">Test : <span class="mono">http://127.0.0.1:5000/health</span></div>
+
+      <h3>4.2 Bandit (SAST)</h3>
+      <pre class="mono">cd "work/tp1-bandit-flask"
+python -m pip install bandit
+python -m bandit -r . -f txt</pre>
+
+      <h3>4.3 npm audit (SCA)</h3>
+      <pre class="mono">cd "work/tp1-npm-audit"
+npm audit --audit-level=low
+npm audit fix
+npm audit --audit-level=low</pre>
+
+      <h3>4.4 Syft (SBOM)</h3>
+      <pre class="mono"># Exemple : SBOM du projet npm
+syft "dir:work/tp1-npm-audit" -o cyclonedx-json=preuves/syft/sbom-cyclonedx.json</pre>
+
+      <h3>4.5 ZAP Baseline (DAST)</h3>
+      <div class="small">Adapter TARGET_URL à DVWA si DVWA tourne (ex: http://127.0.0.1:8080).</div>
+      <pre class="mono">$env:BASE_DIR = (Get-Location).Path
+$env:TARGET_URL = "http://127.0.0.1:5000"
+python "work/tp1-zap-baseline/run_zap_baseline_local.py"</pre>
+    </div>
+
+    <div class="card">
+      <h2>5) Export PDF (1 commande)</h2>
+      <div class="small">Regénère automatiquement les PDF depuis les rapports.</div>
+      <pre class="mono">powershell -ExecutionPolicy Bypass -File ".\\export_to_pdf.ps1"</pre>
+    </div>
+  </div>
+</body>
+</html>

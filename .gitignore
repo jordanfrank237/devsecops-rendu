@@ -1,0 +1,5 @@
+tools/
+work/**/node_modules/
+work/**/.zap-data/
+work/**/.git/
+**/*.log
