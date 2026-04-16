@@ -17,8 +17,8 @@ Pourquoi : le DAST permet d’observer des problèmes visibles “de l’extéri
 
 ## 2. Cible testée
 
-- Application web locale (TP) : `work/tp1-bandit-flask`
-- URL cible : `http://127.0.0.1:5000`
+- Application : DVWA (Damn Vulnerable Web Application) via Docker
+- URL cible : `http://127.0.0.1:8080`
 
 ## 3. Outils
 
@@ -58,13 +58,26 @@ Synthèse du rapport ZAP (preuve : `preuves/zap/baseline_report.md`) :
 | Niveau | Nombre |
 | --- | ---: |
 | High | 0 |
-| Medium | 1 |
-| Low | 1 |
+| Medium | 2 |
+| Low | 5 |
 
 Alertes principales :
 
-- **Content Security Policy (CSP) Header Not Set** (Medium) : risque accru de XSS / injections côté navigateur si une faille XSS apparaît.
-- **Server Leaks Version Information** (Low) : facilite la reconnaissance (fingerprinting) et le ciblage d’exploits.
+- **CSP Header Not Set** (Medium)
+- **Missing Anti-clickjacking Header** (Medium)
+- **Cookie No HttpOnly Flag** (Low)
+- **Cookie without SameSite Attribute** (Low)
+- **X-Content-Type-Options Header Missing** (Low)
+- **Server Leaks Version Information** (Low)
+
+Extrait “preuve” (depuis `baseline_report.md`) :
+
+```text
+| Medium | 2 |
+| Low | 5 |
+| Content Security Policy (CSP) Header Not Set | Medium | 1 |
+| Missing Anti-clickjacking Header | Medium | 1 |
+```
 
 ## 6. Preuves / fichiers générés
 
@@ -76,10 +89,4 @@ Alertes principales :
 
 ## 7. Remarque DVWA (conformité au sujet)
 
-Le TP des supports mentionne DVWA. La même méthode s’applique :
-
-- lancer DVWA (souvent via Docker) ;
-- remplacer la variable `TARGET_URL` par l’URL DVWA ;
-- relancer le scan pour générer les mêmes livrables.
-
-Une fois DVWA disponible sur ton poste, je fais le run final sur DVWA et j’intègre les preuves dans ce rapport.
+DVWA est une application volontairement vulnérable : le scan met en évidence des défauts de configuration et des headers de sécurité manquants. Ces alertes sont utiles pour démontrer une démarche DAST en CI/CD (détection + rapport).

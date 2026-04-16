@@ -36,6 +36,7 @@
       <a class="btn" href="pdf/rapports_TP1_npm_audit.pdf">TP npm audit (PDF)</a>
       <a class="btn" href="pdf/rapports_TP1_Bandit_Flask.pdf">TP Bandit (PDF)</a>
       <a class="btn" href="pdf/rapports_TP1_ZAP_Baseline.pdf">TP ZAP Baseline (PDF)</a>
+      <a class="btn" href="pdf/rapports_TP3_SonarQube_Docker.pdf">TP SonarQube Docker (PDF)</a>
       <div class="small" style="margin-top:10px;">
         Rapport ZAP brut converti : <a href="pdf/preuves_zap_baseline_report.pdf">preuves_zap_baseline_report.pdf</a>
       </div>
@@ -53,6 +54,13 @@
         <div style="margin-top:12px;">
           <div><span class="pill">ZAP</span></div>
           <div><a href="work/tp1-zap-baseline/run_zap_baseline_local.py">work/tp1-zap-baseline/run_zap_baseline_local.py</a></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div><span class="pill">SonarQube</span></div>
+          <div><a href="work/tp3-sonarqube/docker-compose.yml">work/tp3-sonarqube/docker-compose.yml</a></div>
+          <div><a href="work/tp3-sonarqube/start.ps1">work/tp3-sonarqube/start.ps1</a></div>
+          <div><a href="work/tp3-sonarqube/stop.ps1">work/tp3-sonarqube/stop.ps1</a></div>
+          <div><a href="work/tp1-npm-audit/sonar-project.properties">work/tp1-npm-audit/sonar-project.properties</a></div>
         </div>
         <div style="margin-top:12px;">
           <div><span class="pill">npm audit</span></div>
@@ -127,6 +135,11 @@ syft "dir:work/tp1-npm-audit" -o cyclonedx-json=preuves/syft/sbom-cyclonedx.json
       <pre class="mono">$env:BASE_DIR = (Get-Location).Path
 $env:TARGET_URL = "http://127.0.0.1:5000"
 python "work/tp1-zap-baseline/run_zap_baseline_local.py"</pre>
+
+      <h3>4.6 SonarQube (SAST) — démarrage local</h3>
+      <pre class="mono">cd "work/tp3-sonarqube"
+docker compose up -d
+# Ouvrir : http://127.0.0.1:9000</pre>
     </div>
 
     <div class="card">
